@@ -12,6 +12,13 @@ project follows [semantic versioning](https://semver.org/). See
 
 ### Fixed
 
+- Notification reads work again on the current X web app (issue #51).
+  The reader takes `main` as the column when `primaryColumn` is absent. An
+  event row is an `article` with a type icon. It reads the action copy
+  (`followed you`, `liked your post`, `liked your reply`), the avatar
+  alt text for the actor, and the liked post preview. A reply or mention
+  is a feed card. Its creation time comes from the post ID. An event row
+  has only a date such as `Dec 5`, so its `created_at` stays `null`.
 - Post, profile and thread reads work again on the current X web app, which
   has no `data-testid` hooks (issue #51). The session gate finds the
   `Account menu` button. Post cards are `article` elements in `main`. The
