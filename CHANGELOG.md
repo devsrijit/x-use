@@ -12,6 +12,13 @@ project follows [semantic versioning](https://semver.org/). See
 
 ### Fixed
 
+- `unlock_inbox` works again on the current chat passcode gate (issue #51). The gate
+  now has one numeric input in a group named `Passcode`, with no `maxlength`.
+  Before, the unlock looked for four inputs, waited 60 seconds and reported
+  `unsupported_dom`. The new path types one digit at a time and lets the gate
+  submit itself. It never presses Enter, never clicks `Forgot passcode` and never
+  retries a PIN. It needs a four digit PIN, the recovery route and exactly one
+  matching input.
 - Notification reads work again on the current X web app (issue #51).
   The reader takes `main` as the column when `primaryColumn` is absent. An
   event row is an `article` with a type icon. It reads the action copy
